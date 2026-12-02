@@ -1,0 +1,13 @@
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Vercel
+.vercel
+
+# Environment
+.env
+.env.*
+!.env.example
+
