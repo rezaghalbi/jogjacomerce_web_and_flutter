@@ -207,10 +207,9 @@ app.get('/products', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/user/html/products.html'));
 });
 
-// // Halaman utama user
-// app.get('/', (req, res) => {
-//   res.sendFile(path.join(__dirname, 'public/user/html/index.html'));
-// });
+// Halaman utama: aplikasi tidak punya landing page, arahkan ke katalog produk.
+app.get('/', (req, res) => res.redirect('/products'));
+app.get('/index.html', (req, res) => res.redirect('/products'));
 
 // Health check — dipakai cron GitHub Actions agar Supabase tidak pause karena idle
 app.get('/api/health', async (req, res) => {
