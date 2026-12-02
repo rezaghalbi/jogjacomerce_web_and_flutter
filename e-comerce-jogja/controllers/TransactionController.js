@@ -143,39 +143,10 @@ class TransactionController {
         serverKey: process.env.MIDTRANS_SERVER_KEY,
       });
 
-      // Dapatkan status terbaru
+      // Dapatkan status terbaru dari Midtrans
       const status = await coreApi.transaction.status(notification.order_id);
 
-      // Update transaksi
-      await Transaction.updateByOrderId(status.order_id, {
-        payment_status: status.transaction_status,
-        payment_method: status.payment_type,
-        transaction_time: status.transaction_time,
-      });
-      // Jika pembayaran 'deny','cancel','expire','refund'
-      if (
-        status.transaction_status === 'deny' ||
-        status.transaction_status === 'cancel' ||
-        status.transaction_status === 'expire' ||
-        status.transaction_status === 'refund'
-      ) {
-        // update status transaksi di database
-        await Transaction.updateByOrderId(status.order_id, {
-          payment_status: status.transaction_status,
-
-          transaction_time: status.transaction_time,
-        });
-      }
-
-      // Jika pembayaran sukses
-      if (status.transaction_status === 'settlement') {
-        const transaction = await Transaction.findByOrderId(status.order_id);
-        const items = JSON.parse(transaction.item_details);
-
-        for (const item of items) {
-          await Product.updateStock(item.id, item.quantity);
-        }
-      }
+      await TransactionController.applyMidtransStatus(status);
 
       res.status(200).send('OK');
     } catch (error) {
@@ -190,6 +161,85 @@ class TransactionController {
       });
     }
   }
+  // Terapkan status Midtrans ke database.
+  // Stok hanya dikurangi sekali, saat status berpindah menjadi settlement.
+  static async applyMidtransStatus(status) {
+    const existing = await Transaction.findByOrderId(status.order_id);
+    if (!existing) {
+      console.warn('Transaksi tidak ditemukan untuk order:', status.order_id);
+      return { found: false, order_id: status.order_id };
+    }
+
+    const previous = existing.payment_status;
+
+    await Transaction.updateByOrderId(status.order_id, {
+      payment_status: status.transaction_status,
+      payment_method: status.payment_type || existing.payment_method || null,
+      transaction_time:
+        status.transaction_time || existing.transaction_time || new Date().toISOString(),
+    });
+
+    if (status.transaction_status === 'settlement' && previous !== 'settlement') {
+      const items = JSON.parse(existing.item_details || '[]');
+      for (const item of items) {
+        const productId = item.id || item.product_id;
+        const qty = item.quantity || item.jumlah;
+        if (productId && qty) {
+          await Product.updateStock(productId, qty);
+        }
+      }
+    }
+
+    return {
+      found: true,
+      order_id: status.order_id,
+      previous,
+      payment_status: status.transaction_status,
+    };
+  }
+
+  // Dipakai halaman riwayat / setelah pembayaran untuk menyegarkan status
+  // walau notifikasi Midtrans belum/tidak terkirim.
+  static async syncStatus(req, res) {
+    try {
+      const { orderId } = req.params;
+      const transaction = await Transaction.findByOrderId(orderId);
+
+      if (!transaction) {
+        return res.status(404).json({ message: 'Transaksi tidak ditemukan' });
+      }
+
+      if (req.userId && String(transaction.user_id) !== String(req.userId)) {
+        return res.status(403).json({ message: 'Akses ditolak' });
+      }
+
+      const coreApi = new midtransClient.CoreApi({
+        isProduction: process.env.MIDTRANS_ENV === 'production',
+        serverKey: process.env.MIDTRANS_SERVER_KEY,
+      });
+
+      let status;
+      try {
+        status = await coreApi.transaction.status(orderId);
+      } catch (err) {
+        return res.json({
+          synced: false,
+          order_id: orderId,
+          payment_status: transaction.payment_status,
+        });
+      }
+
+      const result = await TransactionController.applyMidtransStatus(status);
+      return res.json({ synced: true, ...result });
+    } catch (error) {
+      console.error('Sync status error:', error.message);
+      return res.status(500).json({
+        message: 'Gagal sinkronisasi status',
+        error: error.message,
+      });
+    }
+  }
+
   static async getSnapToken(req, res) {
     try {
       const { orderId } = req.params;

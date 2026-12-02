@@ -221,12 +221,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         window.snap.embed(data.token, {
           embedId: 'snap-container',
           onSuccess: async function (result) {
+            try {
+              await fetch(`/api/transactions/${data.order_id}/sync`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${token}` },
+              });
+            } catch (syncError) {
+              console.warn('[Checkout] Sinkronisasi status gagal:', syncError);
+            }
             await Swal.fire({
               icon: 'success',
               title: 'Pembayaran Berhasil!',
               text: 'Terima kasih telah berbelanja',
             });
-            window.location.href = `/order/${data.order_id}`;
+            window.location.href = '/transactions';
           },
           onPending: function (result) {
             Swal.fire({

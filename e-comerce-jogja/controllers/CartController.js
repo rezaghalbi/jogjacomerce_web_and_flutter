@@ -92,12 +92,15 @@ class CartController {
         gross_amount,
         item_details: JSON.stringify(item_details),
         payment_status: 'pending',
+        snap_token: transaction.token,
+        redirect_url: transaction.redirect_url,
       });
 
       // Update keranjang
       await Cart.updateCheckoutStatus(user_id, transaction.token);
 
       res.json({
+        order_id,
         token: transaction.token,
         redirect_url: transaction.redirect_url,
       });

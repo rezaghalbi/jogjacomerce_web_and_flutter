@@ -9,15 +9,16 @@ class Transaction {
       // Pastikan semua nilai memiliki fallback
       const [result] = await connection.execute(
         `INSERT INTO transactions 
-      (order_id, user_id, gross_amount, item_details, payment_status)
-      VALUES (?, ?, ?, ?, ?)`,
+      (order_id, user_id, gross_amount, item_details, payment_status, snap_token, redirect_url)
+      VALUES (?, ?, ?, ?, ?, ?, ?)`,
         [
           transactionData.order_id || null,
           transactionData.user_id || null,
           transactionData.gross_amount || 0,
           transactionData.item_details || '[]',
           transactionData.payment_status || 'pending',
-          // transactionData.shipping_address || null,
+          transactionData.snap_token || null,
+          transactionData.redirect_url || null,
         ]
       );
       return result.insertId;

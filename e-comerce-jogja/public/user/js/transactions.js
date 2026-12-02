@@ -16,11 +16,39 @@ document.addEventListener('DOMContentLoaded', () => {
   const init = async () => {
     try {
       await checkAuth();
+      await syncPendingTransactions();
       setupEventListeners();
       await loadTransactions();
       console.log('[Init] Aplikasi siap');
     } catch (error) {
       handleError('Gagal Memulai Aplikasi', error.message);
+    }
+  };
+
+  // Segarkan status transaksi yang masih pending langsung dari Midtrans,
+  // supaya riwayat tidak tertahan "pending" saat notifikasi belum masuk.
+  const syncPendingTransactions = async () => {
+    try {
+      const token = await checkAuth();
+      const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.TRANSACTIONS}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) return;
+
+      const list = await response.json();
+      if (!Array.isArray(list)) return;
+
+      const pending = list.filter((item) => item.payment_status === 'pending').slice(0, 10);
+      await Promise.all(
+        pending.map((item) =>
+          fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.TRANSACTIONS}/${item.order_id}/sync`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}` },
+          }).catch(() => null)
+        )
+      );
+    } catch (error) {
+      console.warn('[Sync] Dilewati:', error.message);
     }
   };
 

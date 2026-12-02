@@ -105,6 +105,13 @@ router.get(
   TransactionController.getSnapToken
 );
 
+// Sinkronkan status langsung dari Midtrans (dipakai setelah bayar & di riwayat)
+router.post(
+  '/:orderId/sync',
+  authenticateUser,
+  TransactionController.syncStatus
+);
+
 router.put(
   '/:transaction_id/status',
   authenticateAdmin,
