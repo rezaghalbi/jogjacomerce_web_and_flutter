@@ -1,0 +1,84 @@
+name: CI
+
+# Sengaja manual: tidak jalan tiap push agar tidak boros menit build.
+# Jalankan dari tab Actions -> CI -> Run workflow saat perubahan sudah selesai.
+on:
+  workflow_dispatch:
+    inputs:
+      backend:
+        description: 'Jalankan job backend (npm ci + smoke check)'
+        type: boolean
+        default: true
+      flutter:
+        description: 'Jalankan flutter analyze + test'
+        type: boolean
+        default: true
+      apk:
+        description: 'Build APK release (lama, ±8-12 menit)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    if: inputs.backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: e-comerce-jogja
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: e-comerce-jogja/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Cek tidak ada sisa mysql2 / ngrok
+        run: |
+          ! grep -rn "mysql2" --include="*.js" . --exclude-dir=node_modules
+          ! grep -rn "ngrok" --include="*.js" . --exclude-dir=node_modules
+
+  flutter:
+    if: inputs.flutter
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ecomerce_jogja_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  apk:
+    if: inputs.apk
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ecomerce_jogja_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: ecomerce_jogja_app/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
