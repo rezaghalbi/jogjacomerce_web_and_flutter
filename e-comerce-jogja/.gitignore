@@ -20,3 +20,7 @@ npm-debug.log*
 # Editor
 .idea/
 .vscode/
+.env*
+
+# jangan abaikan template
+!.env.example
