@@ -1,4 +1,4 @@
-const mysql = require('mysql2/promise');
+const mysql = require('../config/db');
 const dbConfig = require('../config/dbConfig');
 
 class Cart {

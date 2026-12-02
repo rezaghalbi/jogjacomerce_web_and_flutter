@@ -1,4 +1,5 @@
 const express = require('express');
+const mysql = require('../config/db');
 const ProductController = require('../controllers/ProductController');
 const { authenticateAdmin } = require('../middleware/authAdmin');
 const { authenticateUser } = require('../middleware/authUser');

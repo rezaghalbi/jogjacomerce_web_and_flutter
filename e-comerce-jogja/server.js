@@ -16,13 +16,24 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 // CORS Configuration
 const corsOptions = {
-  origin: [
-    process.env.FRONTEND_URL,
-    'http://localhost:3000',
-    'https://7f5d294ac7c5.ngrok-free.app', // Izinkan semua subdomain ngrok
-  ],
+  origin(origin, callback) {
+    const allowed = [
+      process.env.FRONTEND_URL,
+      'http://localhost:3000',
+      'http://localhost:8080',
+      'http://127.0.0.1:3000',
+    ].filter(Boolean);
 
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    if (
+      !origin ||
+      allowed.includes(origin) ||
+      /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)
+    ) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
 };
@@ -55,15 +66,20 @@ app.use(
           'https://cdn.jsdelivr.net',
           'data:',
         ],
-        imgSrc: ["'self'", 'data:', 'https://*.imgur.com'],
+        imgSrc: ["'self'", 'data:', 'https://*.supabase.co', 'https://*.imgur.com'],
         connectSrc: [
           "'self'",
           'http://localhost:3000',
-          'https://7f5d294ac7c5.ngrok-free.app/login',
+          'https://*.supabase.co',
           'https://api.sandbox.midtrans.com',
           'https://app.sandbox.midtrans.com',
+          'https://api.midtrans.com',
+          'https://app.midtrans.com',
         ],
-        frameSrc: ['https://app.sandbox.midtrans.com'],
+        frameSrc: [
+          'https://app.sandbox.midtrans.com',
+          'https://app.midtrans.com',
+        ],
       },
     },
   })
@@ -196,11 +212,27 @@ app.get('/products', (req, res) => {
 //   res.sendFile(path.join(__dirname, 'public/user/html/index.html'));
 // });
 
-// Server Startup
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log(
-    `panel available at: ${process.env.FRONTEND_URL || 'http://localhost:3000'}`
-  );
+// Health check — dipakai cron GitHub Actions agar Supabase tidak pause karena idle
+app.get('/api/health', async (req, res) => {
+  try {
+    const db = require('./config/db');
+    await db.query('SELECT 1');
+    res.json({ status: 'ok', db: 'up', time: new Date().toISOString() });
+  } catch (error) {
+    res.status(503).json({ status: 'degraded', db: 'down', error: error.message });
+  }
 });
+
+// Vercel: ekspor app sebagai serverless function.
+// Standalone (`node server.js`) tetap menjalankan listen.
+module.exports = app;
+
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+    console.log(
+      `panel available at: ${process.env.FRONTEND_URL || 'http://localhost:3000'}`
+    );
+  });
+}

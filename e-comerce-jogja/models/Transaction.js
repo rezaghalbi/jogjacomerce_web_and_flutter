@@ -1,4 +1,4 @@
-const mysql = require('mysql2/promise');
+const mysql = require('../config/db');
 const dbConfig = require('../config/dbConfig');
 const pool = require('../config/db');
 
@@ -63,21 +63,6 @@ class Transaction {
     }
   }
 
-  // Metode untuk mengambil semua transaksi berdasarkan user_id
-  static async findAllByUserId(user_id) {
-    const connection = await mysql.createConnection(dbConfig);
-    try {
-      const [rows] = await connection.execute(
-        'SELECT * FROM transactions WHERE user_id = ?',
-        [user_id]
-      );
-      return rows; // Mengembalikan semua transaksi untuk user_id yang diberikan
-    } catch (error) {
-      throw error; // Melemparkan error jika terjadi kesalahan
-    } finally {
-      await connection.end(); // Menutup koneksi
-    }
-  }
   // Metode untuk mengambil semua transaksi (admin)
   static async findAll() {
     const connection = await mysql.createConnection(dbConfig);
@@ -95,7 +80,7 @@ class Transaction {
   static async countToday() {
     const connection = await mysql.createConnection(dbConfig);
     const [rows] = await connection.execute(
-      `SELECT COUNT(*) as total FROM transactions WHERE created_at >= CURDATE()`
+      `SELECT COUNT(*) as total FROM transactions WHERE created_at >= CURRENT_DATE`
     );
     await connection.end();
     return rows[0].total;

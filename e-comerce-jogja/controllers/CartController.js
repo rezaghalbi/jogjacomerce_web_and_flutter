@@ -1,7 +1,7 @@
 const Cart = require('../models/Cart');
 const Product = require('../models/Product');
 const midtransClient = require('midtrans-client');
-const mysql = require('mysql2/promise');
+const mysql = require('../config/db');
 const dbConfig = require('../config/dbConfig');
 const Transaction = require('../models/Transaction');
 

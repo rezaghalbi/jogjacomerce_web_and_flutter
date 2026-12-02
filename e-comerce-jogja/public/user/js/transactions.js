@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const API_CONFIG = {
-    BASE_URL: 'https://7f5d294ac7c5.ngrok-free.app/api',
+    BASE_URL: '/api',
     ENDPOINTS: {
       TRANSACTIONS: '/transactions',
       TRANSACTION_DETAIL: '/transactions',
@@ -49,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           headers: {
             Authorization: `Bearer ${token}`,
-            'ngrok-skip-browser-warning': 'true',
           },
         }
       );
@@ -116,7 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           headers: {
             Authorization: `Bearer ${token}`,
-            'ngrok-skip-browser-warning': 'true',
           },
         }
       );

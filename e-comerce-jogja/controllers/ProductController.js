@@ -1,34 +1,41 @@
 const Product = require('../models/Product');
 const formidable = require('formidable');
 const path = require('path');
-const axios = require('axios');
+const os = require('os');
 const fs = require('fs');
+const { supabase, BUCKET } = require('../config/supabase');
 
-// Fungsi upload gambar ke Imgur
-async function uploadImageToImgur(filePath) {
-  const imageData = fs.readFileSync(filePath, { encoding: 'base64' });
+const CONTENT_TYPES = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+};
 
-  const response = await axios.post(
-    'https://api.imgur.com/3/image',
-    { image: imageData, type: 'base64' },
-    {
-      headers: {
-        Authorization: `Client-ID ${process.env.IMGUR_CLIENT_ID}`,
-      },
-    }
-  );
+// Unggah gambar ke Supabase Storage, kembalikan URL publik.
+async function uploadImageToStorage(filePath) {
+  const buffer = fs.readFileSync(filePath);
+  const ext = path.extname(filePath).toLowerCase() || '.jpg';
+  const objectName = `products/${Date.now()}-${Math.random().toString(36).slice(2, 10)}${ext}`;
 
-  if (response.data && response.data.success) {
-    return response.data.data.link;
-  } else {
-    throw new Error('Failed to upload image to Imgur');
+  const { error } = await supabase.storage.from(BUCKET).upload(objectName, buffer, {
+    contentType: CONTENT_TYPES[ext] || 'application/octet-stream',
+    upsert: false,
+  });
+
+  if (error) {
+    throw new Error(`Supabase Storage upload failed: ${error.message}`);
   }
+
+  const { data } = supabase.storage.from(BUCKET).getPublicUrl(objectName);
+  return data.publicUrl;
 }
 
 class ProductController {
   static async create(req, res) {
     const form = new formidable.IncomingForm();
-    form.uploadDir = path.join(__dirname, '../uploads');
+    form.uploadDir = os.tmpdir();
     form.keepExtensions = true;
 
     form.parse(req, async (err, fields, files) => {
@@ -100,7 +107,7 @@ class ProductController {
         }
 
         try {
-          imageUrl = await uploadImageToImgur(oldPath);
+          imageUrl = await uploadImageToStorage(oldPath);
           console.log('✅ Image uploaded to:', imageUrl);
         } catch (err) {
           console.error('❌ Upload error:', err);
@@ -189,7 +196,7 @@ class ProductController {
     const { product_id } = req.params;
 
     const form = new formidable.IncomingForm();
-    form.uploadDir = path.join(__dirname, '../uploads');
+    form.uploadDir = os.tmpdir();
     form.keepExtensions = true;
 
     form.parse(req, async (err, fields, files) => {
@@ -235,7 +242,7 @@ class ProductController {
         console.log('🖼️ Uploading image from path:', oldPath);
 
         try {
-          imageUrl = await uploadImageToImgur(oldPath);
+          imageUrl = await uploadImageToStorage(oldPath);
           console.log('✅ Image uploaded successfully:', imageUrl);
         } catch (uploadError) {
           console.error('❌ Error uploading image:', uploadError);
