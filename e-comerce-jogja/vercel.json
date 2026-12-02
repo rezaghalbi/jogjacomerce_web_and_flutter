@@ -1,25 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "public",
-  "functions": {
-    "api/[...path].js": {
-      "maxDuration": 30,
-      "memory": 1024
-    }
-  },
-  "rewrites": [
-    { "source": "/login", "destination": "/user/html/login.html" },
-    { "source": "/register", "destination": "/user/html/register.html" },
-    { "source": "/profile", "destination": "/user/html/profile.html" },
-    { "source": "/cart", "destination": "/user/html/cart.html" },
-    { "source": "/products", "destination": "/user/html/products.html" },
-    { "source": "/transactions", "destination": "/user/html/transactions.html" },
-    { "source": "/product-detail.html", "destination": "/user/html/product-detail.html" },
-    { "source": "/admin/login", "destination": "/admin/login.html" },
-    { "source": "/admin/dashboard", "destination": "/admin/dashboard.html" },
-    { "source": "/admin/transactions", "destination": "/admin/transactions.html" },
-    { "source": "/", "destination": "/user/html/index.html" }
-  ],
   "headers": [
     {
       "source": "/api/(.*)",
