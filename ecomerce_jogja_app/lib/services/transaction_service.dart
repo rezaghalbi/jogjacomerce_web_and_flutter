@@ -51,6 +51,33 @@ class TransactionService {
     }
   }
 
+  /// Tarik status terbaru transaksi langsung dari Midtrans lewat backend.
+  Future<Map<String, dynamic>> syncStatus(String token, String orderId) async {
+    try {
+      final url = Uri.parse('$_baseUrl/api/transactions/$orderId/sync');
+
+      final response = await http.post(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        final data = json.decode(response.body);
+        return {'success': true, 'data': data};
+      }
+
+      return {
+        'success': false,
+        'message': 'Gagal sinkronisasi status (${response.statusCode})',
+      };
+    } catch (e) {
+      return {'success': false, 'message': 'Network error: $e'};
+    }
+  }
+
   Map<String, dynamic> _handleResponse(http.Response response) {
     try {
       final data = json.decode(response.body);

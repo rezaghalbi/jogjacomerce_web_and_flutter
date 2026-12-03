@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ecomerce_jogja_app/providers/cart_provider.dart';
 import 'package:ecomerce_jogja_app/utils/constants.dart';
 import 'package:ecomerce_jogja_app/screens/payment_screen.dart';
+import 'package:ecomerce_jogja_app/screens/history_screen.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({Key? key}) : super(key: key);
@@ -335,16 +336,34 @@ class _CartScreenState extends State<CartScreen> {
                           if (result['success'] == true) {
                             final token = result['data']['token'];
                             final redirectUrl = result['data']['redirect_url'];
+                            final orderId =
+                                result['data']['order_id']?.toString() ?? '';
+                            final authToken =
+                                await cartProvider.getAuthToken() ?? '';
 
-                            Navigator.push(
+                            final paid = await Navigator.push<bool>(
                               context,
                               MaterialPageRoute(
                                 builder: (context) => PaymentScreen(
                                   paymentUrl: redirectUrl,
                                   paymentToken: token,
+                                  orderId: orderId,
+                                  authToken: authToken,
                                 ),
                               ),
                             );
+
+                            if (paid == true && mounted) {
+                              await cartProvider.loadCartItems();
+                              if (!mounted) return;
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      const TransactionHistoryScreen(),
+                                ),
+                              );
+                            }
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(

@@ -27,6 +27,9 @@ class CartProvider with ChangeNotifier {
 
   Future<String?> _getToken() async => await _storage.read(key: 'auth_token');
 
+  /// Dibutuhkan layar pembayaran untuk memanggil endpoint sinkronisasi.
+  Future<String?> getAuthToken() => _getToken();
+
   // --- Load cart ---
   Future<void> loadCartItems() async {
     _isLoading = true;
