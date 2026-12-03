@@ -39,3 +39,51 @@ main.container {
   border-radius: 30px;
   background: #f5f5f5;
 }
+
+/* ============================================================
+   PROFIL — tablet & HP (<= 767px)
+   ============================================================ */
+@media (max-width: 767.98px) {
+  main.container {
+    margin-top: 5.5rem !important;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    margin-bottom: 2rem !important;
+  }
+
+  .card-header h3 {
+    font-size: 1.15rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+  }
+
+  .form-control {
+    padding: 0.6rem 0.95rem;
+    font-size: 16px;
+  }
+
+  #btnSimpan {
+    font-size: 1rem;
+  }
+
+  .card.border-secondary .card-header h5 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 430px) {
+  main.container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .card-body {
+    padding: 0.85rem;
+  }
+}

@@ -1,0 +1,279 @@
+/* ================================================================
+   ADMIN — penyesuaian responsif (tablet & HP)
+   File ini dimuat PALING AKHIR di setiap halaman admin supaya bisa
+   menimpa aturan halaman tanpa mengubah tampilan desktop.
+
+   Fokus: 360px - 767px (HP) dan 768px - 991px (tablet).
+   ================================================================ */
+
+/* ---------------------------------------------------------------
+   1. Header / navbar admin (partials/header.html)
+   --------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .navbar > .container-fluid {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 1rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    margin-right: 0;
+  }
+
+  .navbar .btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar .navbar-brand {
+    font-size: 0.9rem;
+  }
+
+  .navbar .btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------------------------------------------------------------
+   2. Kontainer utama
+   --------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  main.container-fluid {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  main h2 {
+    font-size: 1.35rem;
+  }
+
+  /* tombol "Tambah Produk" dan sejenisnya */
+  main .btn {
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------------------------------------------------------------
+   3. Baris judul + filter (d-flex justify-content-between)
+   Termasuk input yang punya lebar inline (300px / 200px).
+   --------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  main > .d-flex.justify-content-between.align-items-center {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.75rem;
+  }
+
+  main > .d-flex.justify-content-between.align-items-center > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  main > .d-flex.justify-content-between.align-items-center .d-flex.gap-2 {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+  }
+
+  main > .d-flex.justify-content-between.align-items-center .input-group,
+  main > .d-flex.justify-content-between.align-items-center > .form-select,
+  main > .d-flex.justify-content-between.align-items-center > .form-control,
+  main > .d-flex.justify-content-between.align-items-center > .btn {
+    width: 100% !important;
+  }
+
+  /* input di dalam input-group jangan dipaksa 100% (membuat ikon turun baris) */
+  main > .d-flex.justify-content-between.align-items-center .input-group > .form-control {
+    width: 1% !important;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* select yang punya lebar inline (200px) tetap dibuat penuh */
+  main > .d-flex.justify-content-between.align-items-center .d-flex.gap-2 > .form-select,
+  main > .d-flex.justify-content-between.align-items-center .d-flex.gap-2 > .form-control {
+    width: 100% !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   4. Tabel lebar: scroll horizontal di dalam card
+   --------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  main .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main .table-responsive > .table {
+    min-width: 640px;
+    margin-bottom: 0;
+  }
+
+  main .table-responsive > .table th,
+  main .table-responsive > .table td {
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  main .table-responsive > .table td .btn {
+    white-space: nowrap;
+  }
+
+  /* baris "tidak ada data" tetap boleh turun baris */
+  main .table-responsive > .table td[colspan] {
+    white-space: normal;
+  }
+
+  /* saat tabel kosong, jangan dipaksa lebar: pesan tetap di tengah */
+  main .table-responsive > #productsTable:has(td[colspan]),
+  main .table-responsive > #transactionsTable:has(td[colspan]) {
+    min-width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------
+   5. Tombol "Kembali" yang position-fixed
+   Di HP dibuat statis agar tidak menutupi isi halaman.
+   --------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .position-fixed.bottom-0.end-0 {
+    position: static !important;
+    width: 100%;
+    margin: 1rem 0 0 !important;
+    padding: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+
+  .position-fixed.bottom-0.end-0 > .btn {
+    width: 100%;
+    display: block;
+  }
+
+  #backToDashboardBtn {
+    position: static !important;
+    width: 100%;
+    margin: 1rem 0 0 !important;
+    padding: 0.5rem !important;
+  }
+
+  #backToDashboardBtn a {
+    width: 100%;
+    display: block;
+    margin-right: 0 !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   6. Modal & form
+   --------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .modal-dialog,
+  .modal-dialog.modal-lg,
+  .modal-dialog.modal-xl {
+    margin: 0.5rem;
+    max-width: calc(100% - 1rem);
+  }
+
+  .modal-content {
+    border-radius: 0.75rem;
+  }
+
+  .modal-header,
+  .modal-footer {
+    padding: 0.75rem 1rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  #productModal .modal-body {
+    padding: 1rem;
+  }
+
+  .modal-footer {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .modal-footer .btn {
+    flex: 1 1 0;
+  }
+}
+
+/* Modal full-screen di HP kecil supaya form panjang tetap nyaman */
+@media (max-width: 575.98px) {
+  .modal-dialog,
+  .modal-dialog.modal-lg,
+  .modal-dialog.modal-xl {
+    margin: 0;
+    max-width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .modal-content {
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .modal-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ---------------------------------------------------------------
+   7. Dashboard (dashboard.html)
+   --------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .action-card .card-body {
+    padding: 1.25rem 1rem !important;
+  }
+
+  .action-card i {
+    font-size: 2rem !important;
+  }
+
+  .action-card h4 {
+    font-size: 1.1rem;
+  }
+
+  .stat-card h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* ---------------------------------------------------------------
+   8. Login admin (login.html)
+   --------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .container > .row.mt-5 {
+    margin-top: 2rem !important;
+  }
+
+  .card-header h3 {
+    font-size: 1.25rem;
+  }
+
+  .card-body.p-4 {
+    padding: 1.15rem !important;
+  }
+}

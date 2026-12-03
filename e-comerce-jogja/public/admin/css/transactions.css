@@ -36,9 +36,19 @@
   text-overflow: ellipsis;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
+  #transactionsTable {
+    min-width: 720px;
+  }
+
+  /* kolom Metode tetap tampil; tabel cukup digeser */
   #transactionsTable th:nth-child(5),
   #transactionsTable td:nth-child(5) {
-    display: none;
+    display: table-cell;
+  }
+
+  .status-badge {
+    min-width: 0;
+    white-space: nowrap;
   }
 }

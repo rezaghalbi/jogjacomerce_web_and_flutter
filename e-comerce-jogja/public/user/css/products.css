@@ -98,3 +98,97 @@ main.container {
     margin-bottom: 1rem;
   }
 }
+
+/* ============================================================
+   HALAMAN PRODUK — tablet (<= 767px)
+   ============================================================ */
+@media (max-width: 767.98px) {
+  main.container {
+    margin-top: 5.5rem !important;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .card-search .card-body {
+    padding: 0.9rem;
+  }
+
+  .card-search .row {
+    row-gap: 0.75rem;
+  }
+
+  /* kolom filter tidak perlu margin bawah dobel */
+  .card-search .col-md-5,
+  .card-search .col-md-3,
+  .card-search .col-md-4 {
+    margin-bottom: 0;
+  }
+
+  .card-search .form-control,
+  .card-search .form-select {
+    font-size: 1rem;
+  }
+
+  .card-search .input-group-text {
+    padding: 0.5rem 0.8rem;
+  }
+
+  /* 2 kolom juga untuk lebar 576–767px (HP landscape / tablet kecil) */
+  #productsContainer > .col {
+    width: 50%;
+  }
+}
+
+/* ============================================================
+   HALAMAN PRODUK — HP (<= 575px): grid 2 kolom
+   ============================================================ */
+@media (max-width: 575.98px) {
+  main.container {
+    margin-top: 5rem !important;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  /* paksa 2 kolom walaupun markup memakai row-cols-1 */
+  #productsContainer {
+    --bs-gutter-x: 0.8rem;
+    --bs-gutter-y: 0.8rem;
+  }
+
+  #productsContainer > .col {
+    width: 50%;
+  }
+
+  .product-card {
+    border-radius: 16px !important;
+  }
+
+  /* rasio gambar konsisten di semua kartu */
+  .product-image-container {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .card-body {
+    padding: 0.65rem !important;
+  }
+
+  .product-title {
+    font-size: 0.85rem;
+    line-height: 1.25;
+    min-height: 2.5em;
+    margin-bottom: 0.35rem;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .price-tag {
+    font-size: 0.9rem;
+    letter-spacing: 0;
+  }
+
+  .badge {
+    font-size: 0.62rem;
+  }
+}

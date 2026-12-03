@@ -65,13 +65,12 @@
   }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  #productsTable th:nth-child(3),
-  #productsTable td:nth-child(3),
-  #productsTable th:nth-child(4),
-  #productsTable td:nth-child(4) {
-    display: none;
+/* Responsive: tabel produk digeser horizontal di HP.
+   Kolom Harga & Stok tetap tampil (tidak lagi disembunyikan),
+   jadi informasi penting tetap terbaca. */
+@media (max-width: 767.98px) {
+  #productsTable {
+    min-width: 700px;
   }
 }
 

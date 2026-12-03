@@ -93,3 +93,74 @@ a:hover {
   max-width: 100%;
   height: auto;
 }
+
+/* ============================================================
+   LOGIN / REGISTER — tablet & HP (<= 767px)
+   Logo di atas form (tidak lagi berdampingan), padding nyaman.
+   Desktop (>= 768px) tidak berubah.
+   ============================================================ */
+@media (max-width: 767.98px) {
+  body {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1.5rem 1rem 2rem;
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .logo-container {
+    width: 100%;
+    margin-bottom: 0.75rem;
+  }
+
+  .logo-container img {
+    max-width: 190px;
+    width: auto;
+  }
+
+  .auth-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 1.35rem;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1.1rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+  }
+
+  /* 16px mencegah iOS auto-zoom saat fokus input */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    padding: 0.75rem 1rem;
+  }
+
+  button {
+    font-size: 1rem;
+    padding: 0.9rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 1.25rem 0.85rem 1.75rem;
+  }
+
+  .auth-container {
+    padding: 1.1rem;
+  }
+}

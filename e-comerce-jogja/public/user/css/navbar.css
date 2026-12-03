@@ -70,3 +70,101 @@
     margin: 0.3rem 0;
   }
 }
+
+/* ============================================================
+   NAVBAR — tablet & HP (<= 991px)
+   Desktop (>= 992px) tidak berubah.
+   ============================================================ */
+@media (max-width: 991.98px) {
+  .navbar {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  /* Logo dibatasi supaya tidak menabrak tepi navbar / ikon menu */
+  .container .navbar-brand img,
+  .navbar .navbar-brand img {
+    width: 44px;
+    max-width: 44px;
+    max-height: 44px;
+    height: auto;
+    margin: 0 0.25rem 0 0;
+    object-fit: contain;
+  }
+
+  .navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.15rem;
+    line-height: 1.1;
+    margin-right: 0.25rem;
+  }
+
+  /* Ikon hamburger putih agar terlihat di latar hijau */
+  .navbar-light .navbar-toggler {
+    padding: 0.35rem 0.6rem;
+  }
+
+  .navbar-light .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,0.95)' stroke-width='2' stroke-linecap='round' d='M4 8h22M4 15h22M4 22h22'/%3E%3C/svg%3E");
+  }
+
+  /* Panel menu turun: latar lebih gelap dari brand agar terbaca */
+  .navbar .navbar-collapse {
+    background: #4f676a;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .navbar .navbar-collapse .navbar-nav {
+    gap: 0.2rem;
+  }
+
+  .navbar .navbar-collapse .nav-link {
+    color: rgba(255, 255, 255, 0.92) !important;
+    padding: 0.7rem 0.85rem !important;
+    border-radius: 0.5rem;
+    font-size: 0.98rem;
+  }
+
+  .navbar .navbar-collapse .nav-link:hover,
+  .navbar .navbar-collapse .nav-link:focus {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+  }
+
+  .navbar .navbar-collapse .nav-link.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+
+  .navbar .navbar-collapse #logoutBtn {
+    width: 100%;
+    margin: 0.5rem 0 0 !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    color: #ffffff !important;
+    border-radius: 0.5rem;
+  }
+}
+
+/* HP kecil (<= 430px) */
+@media (max-width: 430px) {
+  .container .navbar-brand img,
+  .navbar .navbar-brand img {
+    width: 38px;
+    max-width: 38px;
+    max-height: 38px;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 1.05rem;
+  }
+}

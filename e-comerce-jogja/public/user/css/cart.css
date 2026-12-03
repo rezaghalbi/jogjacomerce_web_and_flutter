@@ -183,3 +183,163 @@ main.container {
     transform: rotate(360deg);
   }
 }
+
+/* ============================================================
+   KERANJANG — tablet & HP (<= 767px)
+   Item bertumpuk rapi: gambar kiri, info kanan, tombol jadi ikon.
+   ============================================================ */
+@media (max-width: 767.98px) {
+  main.container {
+    margin-top: 5.5rem !important;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  #txt-keranjangbelanja {
+    font-size: 1.45rem;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .cart-item {
+    padding: 0.9rem;
+  }
+
+  /* matikan efek angkat supaya tidak "loncat" saat disentuh di HP */
+  .cart-item:hover {
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .cart-item .row {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "img info del"
+      "img qty price";
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+    margin: 0;
+  }
+
+  .cart-item .row > [class*="col-"] {
+    width: auto;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cart-item .row > div:nth-child(1) {
+    grid-area: img;
+    align-self: start;
+  }
+
+  .cart-item .row > div:nth-child(2) {
+    grid-area: info;
+    min-width: 0;
+  }
+
+  .cart-item .row > div:nth-child(3) {
+    grid-area: qty;
+  }
+
+  .cart-item .row > div:nth-child(4) {
+    grid-area: price;
+    text-align: right;
+  }
+
+  .cart-item .row > div:nth-child(5) {
+    grid-area: del;
+    text-align: right;
+    align-self: start;
+  }
+
+  .item-image {
+    width: 84px;
+    height: 84px;
+  }
+
+  .cart-item h5 {
+    font-size: 1rem;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  .cart-item .row > div:nth-child(2) p {
+    font-size: 0.8rem;
+  }
+
+  .cart-item .row > div:nth-child(4) h5 {
+    font-size: 0.95rem;
+  }
+
+  .btn-action {
+    width: 34px;
+    height: 34px;
+  }
+
+  .quantity {
+    min-width: 1.5rem;
+    text-align: center;
+    display: inline-block;
+    font-weight: 600;
+  }
+
+  .empty-cart {
+    padding: 2.5rem 1rem;
+  }
+
+  .empty-cart i {
+    font-size: 3rem;
+  }
+
+  /* ringkasan total */
+  #totalPrice {
+    font-size: 1.5rem;
+  }
+
+  .card-body h4 {
+    font-size: 1.1rem;
+  }
+}
+
+/* ============================================================
+   KERANJANG — modal full-screen di HP (<= 575px)
+   ============================================================ */
+@media (max-width: 575.98px) {
+  .modal-dialog,
+  .modal-dialog.modal-lg {
+    margin: 0;
+    max-width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .modal-content {
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .modal-header,
+  .modal-footer {
+    flex-shrink: 0;
+  }
+
+  .modal-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #snap-container {
+    min-height: 60vh;
+  }
+
+  .snap-payment-wrapper {
+    margin: 0;
+    border-radius: 0;
+  }
+}
